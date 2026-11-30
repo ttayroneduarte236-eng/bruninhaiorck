@@ -3,88 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>bruiork | Conteúdo Exclusivo +18</title>
-<meta name="description" content="Página oficial de bruiork. Conteúdo exclusivo para maiores de 18 anos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>bruninhaiorck | Conteúdo Exclusivo +18</title>
+<meta name="description" content="Página oficial de bruninhaiorck. Conteúdo exclusivo para maiores de 18 anos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14080f">
+
+<!-- Pré-visualização do link (WhatsApp, Direct, Telegram) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="bruninhaiorck | Conteúdo Exclusivo +18">
+<meta property="og:description" content="Página oficial. Conteúdo exclusivo para maiores de 18 anos.">
+<meta property="og:url" content="https://bruninhaiorck.onrender.com">
+<meta property="og:image" content="https://bruninhaiorck.onrender.com/img/perfil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{
+  --bg:#14080f; --surface:#1f0f19; --line:#3a2030;
+  --text:#f6ebf0; --muted:#b9a1ae; --accent:#ff3d7f; --accent-ink:#1a0610;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,5vw,2.1rem);margin-bottom:10px}
+h3{font-size:1.05rem;margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:28px}
+
+/* botão principal */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.05rem;
+  padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease;
+  box-shadow:0 8px 28px rgba(255,61,127,.35);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.btn-ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-ghost{
+  display:inline-block;padding:14px 22px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);text-decoration:none;font-weight:600;background:transparent;cursor:pointer;font-size:1rem
+}
+
+/* topo */
+.hero{text-align:center;padding-top:44px}
+.badge{
+  display:inline-block;border:1px solid var(--accent);color:var(--accent);
+  font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;margin-bottom:20px
+}
+.avatar{
+  width:132px;height:132px;border-radius:50%;object-fit:cover;margin:0 auto 18px;
+  border:3px solid var(--accent);background:var(--surface)
+}
+.hero h1{font-size:clamp(2.2rem,9vw,3.2rem);margin-bottom:12px}
+.hero p{color:var(--muted);max-width:460px;margin:0 auto 26px}
+.fine{display:block;margin-top:14px;font-size:.85rem;color:var(--muted)}
+
+/* motivos */
+.reasons{display:grid;gap:14px}
+.reason{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.reason p{color:var(--muted);font-size:.95rem}
+
+/* prévia */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid img{aspect-ratio:3/4;object-fit:cover;border-radius:10px;width:100%;background:var(--surface)}
+.grid .locked-tile{
+  aspect-ratio:3/4;border-radius:10px;border:1px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:.85rem;font-weight:700;color:var(--accent);padding:8px;grid-column:span 3;aspect-ratio:auto;padding:18px
+}
+
+/* passos */
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li::before{
+  content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center
+}
+.steps p{color:var(--muted);font-size:.95rem}
+
+.cta{text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:.85rem}
+
+/* aviso +18 */
+.gate{
+  position:fixed;inset:0;z-index:50;background:rgba(10,3,7,.96);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+.gate[hidden]{display:none}
+.gate-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:32px 26px;max-width:400px;width:100%;text-align:center
+}
+.gate-box .badge{margin-bottom:14px}
+.gate-box h2{font-size:1.5rem}
+.gate-box p{color:var(--muted);font-size:.95rem;margin:10px 0 24px}
+.gate-actions{display:grid;gap:10px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body>
-<div id="gate">
-  <div class="box">
-    <div class="big">+18</div>
-    <h2>Conteúdo exclusivo para adultos</h2>
+<body class="locked">
+
+<!-- AVISO +18 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <span class="badge">+18</span>
+    <h2 id="gate-title">Conteúdo exclusivo para adultos</h2>
     <p>Este site contém material destinado exclusivamente a maiores de 18 anos. Ao continuar, você confirma que tem idade legal para acessar.</p>
-    <button class="btn" id="yes">Tenho 18 anos ou mais</button>
-    <a class="btn ghost" href="https://www.google.com">Sair</a>
+    <div class="gate-actions">
+      <button class="btn" id="enter" type="button">Tenho 18 anos ou mais</button>
+      <a class="btn-ghost" href="https://www.google.com">Sair</a>
+    </div>
   </div>
 </div>
 
-<div class="top">🔥 Conteúdo exclusivo · Só para maiores de 18</div>
-
-<header class="hero">
-  <img src="img/perfil.jpg" alt="Foto de bruiork">
-  <div class="in">
-    <span class="pill">Página oficial · +18</span>
-    <h1>bruiork</h1>
-    <p class="lead">Conteúdo que você não vê em nenhum outro lugar. Entre agora e veja tudo sem censura das redes.</p>
-    <a class="btn main-link" href="#" target="_blank" rel="noopener noreferrer">🔓 Quero acessar agora</a>
-    <p class="note">Acesso imediato pela plataforma oficial · Pagamento seguro</p>
-  </div>
-</header>
-
-<main class="wrap">
-  <section>
-    <p class="k">Por que assinar</p>
-    <h2>Tudo o que você quer ver, num só lugar</h2>
-    <p class="sub">Acesso direto ao conteúdo completo, sem filtros e sem limites das redes sociais.</p>
-    <div class="cards">
-      <div class="card"><div class="ic">🔥</div><h3>Conteúdo exclusivo</h3><p>Fotos e vídeos que não aparecem no Instagram.</p></div>
-      <div class="card"><div class="ic">⚡</div><h3>Sempre novidade</h3><p>Material novo sendo publicado com regularidade.</p></div>
-      <div class="card"><div class="ic">🔒</div><h3>Discreto e seguro</h3><p>Pagamento e acesso pela plataforma oficial.</p></div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">+18 · Página oficial</span>
+      <img class="avatar" src="img/perfil.jpg" alt="Foto de bruninhaiorck" width="132" height="132" onerror="this.style.display='none'">
+      <h1>bruninhaiorck</h1>
+      <p>Conteúdo que você não vê em nenhum outro lugar. Entre agora e veja tudo sem a censura das redes.</p>
+      <a class="btn js-go" href="https://t.me/brunaspc_bot" target="_blank" rel="noopener">🔓 Quero acessar agora</a>
+      <span class="fine">Acesso imediato pelo Telegram · Pagamento seguro</span>
     </div>
   </section>
 
   <section>
-    <p class="k">Prévia</p>
-    <h2>Um gostinho do que te espera</h2>
-    <p class="sub">E isso é só o começo. O melhor está lá dentro.</p>
-    <div class="gallery">
-      <div class="it"><img src="img/foto1.jpg" alt="Prévia 1" loading="lazy"></div>
-      <div class="it"><img src="img/foto2.jpg" alt="Prévia 2" loading="lazy"></div>
-      <div class="it"><img src="img/foto3.jpg" alt="Prévia 3" loading="lazy"><div class="lock"><span>🔒</span>Veja mais no<br>conteúdo exclusivo</div></div>
+    <div class="wrap">
+      <h2>Por que assinar</h2>
+      <p class="sub">Acesso direto ao conteúdo completo, sem os limites das redes sociais.</p>
+      <div class="reasons">
+        <div class="reason"><h3>🔥 Conteúdo exclusivo</h3><p>Fotos e vídeos que não aparecem no Instagram.</p></div>
+        <div class="reason"><h3>⚡ Sempre novidade</h3><p>Material novo publicado com regularidade.</p></div>
+        <div class="reason"><h3>🔒 Discreto e seguro</h3><p>Pagamento e acesso pela plataforma oficial.</p></div>
+      </div>
     </div>
   </section>
 
   <section>
-    <p class="k">Como funciona</p>
-    <h2>Em 3 passos simples</h2>
-    <p class="sub">Leva menos de um minuto.</p>
-    <div class="steps">
-      <div class="step"><b>1</b><div><h3>Clique no botão</h3><p>Você será levado à plataforma oficial.</p></div></div>
-      <div class="step"><b>2</b><div><h3>Faça sua assinatura</h3><p>Escolha o plano e pague com segurança.</p></div></div>
-      <div class="step"><b>3</b><div><h3>Aproveite tudo</h3><p>Acesso liberado ao conteúdo completo.</p></div></div>
+    <div class="wrap">
+      <h2>Um gostinho do que te espera</h2>
+      <p class="sub">E isso é só o começo. O melhor está lá dentro.</p>
+      <div class="grid">
+        <img src="img/foto1.jpg" alt="Prévia 1" loading="lazy">
+        <img src="img/foto2.jpg" alt="Prévia 2" loading="lazy">
+        <img src="img/foto3.jpg" alt="Prévia 3" loading="lazy">
+        <div class="locked-tile">🔒 Veja mais no conteúdo exclusivo</div>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="cta">
-      <p class="k">Não fique de fora</p>
+    <div class="wrap">
+      <h2>Em 3 passos simples</h2>
+      <p class="sub">Leva menos de um minuto.</p>
+      <ol class="steps">
+        <li><div><h3>Clique no botão</h3><p>Você será levado ao Telegram oficial.</p></div></li>
+        <li><div><h3>Faça sua assinatura</h3><p>Escolha o plano e pague com segurança.</p></div></li>
+        <li><div><h3>Aproveite tudo</h3><p>Acesso liberado ao conteúdo completo.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
       <h2>Pronto para ver tudo?</h2>
-      <p>Entre agora e desbloqueie o conteúdo completo de bruiork.</p>
-      <a class="btn main-link" href="#" target="_blank" rel="noopener noreferrer">🔓 Desbloquear conteúdo</a>
+      <p class="sub">Entre agora e desbloqueie o conteúdo completo de bruninhaiorck.</p>
+      <a class="btn js-go" href="https://t.me/brunaspc_bot" target="_blank" rel="noopener">🔓 Desbloquear conteúdo</a>
     </div>
   </section>
-
-  <footer>
-    <p><strong>bruiork</strong> · Conteúdo exclusivo +18</p>
-    <p>Este site é destinado exclusivamente a maiores de 18 anos.<br>Todos os direitos reservados.</p>
-  </footer>
 </main>
 
-<div class="sticky"><a class="btn main-link" href="#" target="_blank" rel="noopener noreferrer">🔓 Quero acessar agora</a></div>
+<footer>
+  <div class="wrap">
+    <p><strong>bruninhaiorck</strong> · Conteúdo exclusivo +18</p>
+    <p>Este site é destinado exclusivamente a maiores de 18 anos. Todos os direitos reservados.</p>
+  </div>
+</footer>
 
-<script src="script.js"></script>
+<script>
+(function () {
+  var gate = document.getElementById('gate');
+  var KEY = 'bruninhaiorck_18';
+  function open() { gate.hidden = true; document.body.classList.remove('locked'); }
+  try { if (localStorage.getItem(KEY) === '1') open(); } catch (e) {}
+  document.getElementById('enter').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    open();
+  });
+})();
+</script>
 </body>
 </html>
